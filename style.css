@@ -1,0 +1,312 @@
+:root {
+    --primary-color: #00f7ff;
+    --primary-dark: #0099cc;
+    --bg-overlay: rgba(0, 0, 0, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --text-light: #f5f5f5;
+    --accent-glow: rgba(0, 247, 255, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: #0a0a0a url("bg-sentuf.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+body::before {
+    content: ""; position: fixed; inset: 0;
+    background: radial-gradient(circle, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.9) 100%);
+    z-index: -1;
+}
+
+/* Header */
+.header {
+    background: var(--bg-overlay);
+    padding: 20px 50px;
+    position: sticky; top: 0; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand { display: flex; align-items: center; gap: 15px; }
+.logo { width: 45px; filter: drop-shadow(0 0 5px var(--primary-color)); }
+.brand h1 { color: var(--primary-color); font-size: 1.4rem; text-transform: uppercase; letter-spacing: 2px; }
+
+.nav button {
+    background: transparent; color: #fff; border: 1px solid var(--primary-color);
+    padding: 8px 20px; border-radius: 50px; cursor: pointer; margin-left: 10px;
+    transition: 0.3s; font-size: 0.85rem; text-transform: uppercase;
+}
+
+.nav button:hover { background: var(--primary-color); color: #000; box-shadow: 0 0 15px var(--primary-color); }
+
+/* Hero */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+.hero h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--primary-color); text-shadow: 0 0 20px var(--accent-glow); line-height: 1.1; margin-bottom: 20px; }
+.hero p { font-size: 1.2rem; max-width: 800px; color: #ccc; }
+
+/* Section General */
+section { padding: 120px 20px; max-width: 1200px; margin: 0 auto; }
+.section-title h2 { font-size: 2.5rem; text-align: center; text-transform: uppercase; letter-spacing: 3px; }
+.section-title .line { width: 60px; height: 3px; background: var(--primary-color); margin: 15px auto 50px; }
+
+/* Philosophy Section (The "New Pro" Profile) */
+.about { background: var(--card-bg); border-radius: 30px; border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px); }
+.philosophy-content h3 { font-size: 1.8rem; margin-bottom: 25px; color: var(--primary-color); font-style: italic; text-align: center; }
+.philosophy-content p { text-align: center; max-width: 900px; margin: 0 auto 50px; color: #bbb; }
+
+.philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.phil-item { padding: 30px; text-align: center; background: rgba(255,255,255,0.02); border-radius: 20px; transition: 0.3s; }
+.phil-item:hover { background: rgba(0, 247, 255, 0.05); transform: translateY(-5px); }
+.phil-item i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 20px; }
+.phil-item h4 { margin-bottom: 15px; text-transform: uppercase; font-size: 1.1rem; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.item { background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; }
+.item:hover { transform: translateY(-10px); border-color: var(--primary-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.item img { width: 100%; height: 250px; object-fit: cover; transition: 0.5s; }
+.item:hover img { transform: scale(1.05); }
+.item-desc { padding: 20px; text-align: center; }
+.item-desc h4 { color: var(--primary-color); margin-bottom: 5px; }
+
+/* Skills */
+.skills-container { max-width: 800px; margin: 0 auto; }
+.skill { margin-bottom: 25px; }
+.skill span { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+.progress { background: rgba(255,255,255,0.1); height: 8px; border-radius: 10px; overflow: hidden; }
+.progress div { height: 100%; background: linear-gradient(90deg, var(--primary-color), #0077ff); box-shadow: 0 0 10px var(--primary-color); }
+.level { font-size: 0.8rem; color: var(--primary-color); margin-top: 5px; display: block; text-align: right; }
+
+/* Form & Contact */
+.contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+.contact-form { max-width: 700px; margin: 0 auto 100px; background: var(--bg-overlay); padding: 50px; border-radius: 30px; }
+.contact-form input, .contact-form textarea {
+    width: 100%; padding: 15px; margin-bottom: 20px; background: rgba(255,255,255,0.05);
+    border: none; border-bottom: 2px solid var(--primary-color); color: #fff; outline: none;
+}
+.btn-submit {
+    width: 100%; padding: 15px; background: var(--primary-color); color: #000;
+    border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.btn-submit:hover { background: #fff; box-shadow: 0 0 20px var(--primary-color); }
+
+/* Animation Classes */
+.reveal-hidden { opacity: 0; transform: translateY(30px); transition: 1s all ease-out; }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+/* Welcome Popup (Small badge style) */
+.welcome { position: fixed; bottom: 20px; left: 20px; background: var(--primary-color); color: #000; padding: 10px 20px; border-radius: 50px; font-weight: bold; z-index: 100; font-size: 0.8rem; box-shadow: 0 0 20px var(--primary-color); }
+
+footer { padding: 50px; text-align: center; background: #000; border-top: 1px solid var(--primary-color); font-size: 0.9rem; color: #777; }
+
+@media (max-width: 768px) {
+    .header { flex-direction: column; padding: 20px; }
+    .nav { margin-top: 20px; }
+    .contact-container { grid-template-columns: 1fr; }
+}
+/* Instagram Section Styling */
+.instagram-section {
+    padding: 80px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    text-align: center;
+}
+
+.instagram-section .section-title h2 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.ig-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 foto sejajar */
+    gap: 15px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.ig-item {
+    position: relative;
+    aspect-ratio: 1 / 1; /* Foto kotak sempurna */
+    overflow: hidden;
+    border-radius: 10px;
+    display: block;
+}
+
+.ig-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ig-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 247, 255, 0.4); /* Warna primary dengan transparansi */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s ease;
+    color: #000;
+    font-size: 2rem;
+}
+
+.ig-item:hover .ig-overlay {
+    opacity: 1;
+}
+
+.ig-item:hover img {
+    transform: scale(1.1);
+}
+
+.ig-action {
+    margin-top: 30px;
+}
+
+.btn-ig {
+    text-decoration: none;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-ig:hover {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Responsive IG Grid */
+@media (max-width: 768px) {
+    .ig-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 foto per baris di HP */
+    }
+}
+/* Import Font Profesional dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:italic,wght@0,400;1,400&display=swap');
+
+.hero {
+    display: flex;
+    justify-content: center; /* Geser konten ke tengah secara horizontal */
+    align-items: center;     /* Geser konten ke tengah secara vertikal */
+    text-align: center;      /* Membuat teks rata tengah */
+    min-height: 80vh;        /* Memberikan ruang yang cukup di layar */
+    padding: 0 10%;          /* Memberikan jarak aman di sisi kiri dan kanan */
+}
+
+.hero-content h2 {
+    font-family: 'Montserrat', sans-serif; /* Huruf modern dan profesional */
+    font-size: 4.0rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 1px;     /* Memberi jarak antar huruf agar lebih elegan */
+}
+
+.hero-content p {
+    font-family: 'Lora', serif; /* Huruf yang lebih halus untuk deskripsi */
+    font-size: 1.2rem;
+    line-height: 1.6;        /* Memberikan spasi antar baris agar nyaman dibaca */
+    max-width: 700px;        /* Membatasi lebar teks agar tetap rapi di tengah */
+    margin: 0 auto;          /* Memastikan paragraf tetap di tengah */
+}
+/* Mengubah warna dasar semua link di dalam contact-info menjadi putih */
+.contact-info a {
+    color: #ffffff !important; /* Menjadikan warna putih dan !important memastikan kode ini diprioritaskan */
+    text-decoration: none;      /* Opsional: Menghapus garis bawah agar lebih bersih, hapus baris ini jika ingin tetap ada garis bawah */
+}
+
+/* Memastikan link yang sudah pernah dikunjungi (visited) TETAP berwarna putih (menghapus warna ungu) */
+.contact-info a:visited {
+    color: #ffffff !important;
+}
+
+/* Opsional: Memberikan sedikit efek saat kursor diarahkan (hover) agar user tahu itu bisa diklik */
+/* Misalnya, link menjadi sedikit agak pudar saat di-hover */
+.contact-info a:hover {
+    color: #dddddd !important; /* Warna putih keabu-abuan saat di-hover */
+    text-decoration: underline; /* Menambahkan garis bawah hanya saat di-hover */
+}
+/* --- 1. Mengubah SEMUA TEKS menjadi Putih --- */
+/* Targetkan semua teks label di dalam paragraf agar putih */
+.contact-info p {
+    color: #ffffff !important;
+}
+
+/* Targetkan semua link (nomor HP, email, wa, alamat) agar putih & hapus efek ungu */
+.contact-info a,
+.contact-info a:visited {
+    color: #ffffff !important;
+    text-decoration: none; /* Menghapus garis bawah agar lebih bersih */
+}
+
+/* --- 2. Mengubah WARNA IKON Saja sesuai Identitas Asli --- */
+
+/* Ikon Telepon (fa-phone-alt) -> Hijau cerah */
+.contact-info .fa-phone-alt {
+    color: #2ecc71 !important; /* Hijau cerah agar terlihat di background gelap */
+    margin-right: 10px; /* Jarak ikon ke teks */
+}
+
+/* Ikon Email (fa-envelope) -> Putih (Sesuai permintaan Anda) */
+.contact-info .fa-envelope {
+    color: #ffffff !important;
+    margin-right: 10px;
+}
+
+/* Ikon WhatsApp (fa-whatsapp) -> Hijau khas WA */
+.contact-info .fa-whatsapp {
+    color: #25D366 !important; /* Hijau WhatsApp asli */
+    margin-right: 10px;
+}
+
+/* Ikon Location (fa-map-marker-alt) -> Merah */
+.contact-info .fa-map-marker-alt {
+    color: #e74c3c !important; /* Merah cerah */
+    margin-right: 10px;
+}
+@media (max-width: 768px) {
+    /* Membuat ukuran teks judul lebih pas di layar HP */
+    h1 {
+        font-size: 24px !important;
+    }
+    
+    h2 {
+        font-size: 20px !important;
+    }
+
+    /* Mengubah layout kolom (misal gallery atau contact) menjadi satu kolom saja */
+    .contact-container, .gallery-container {
+        flex-direction: column !important;
+        padding: 20px !important;
+    }
+
+    /* Memastikan gambar portfolio tidak terpotong dan memenuhi lebar layar */
+    .gallery-item img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Memberi jarak antar elemen agar tidak terlalu rapat */
+    .contact-info p {
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+}
+/* Mengatur ukuran logo di layar laptop/komputer */
+.logo {
+    width: 150px; /* Ubah angka ini (misal 180px atau 120px) untuk memperbesar/kecil */
+    height: auto; /* Agar logo tidak gepeng */
+    transition: 0.3s; /* Efek halus saat berubah ukuran */
+}
